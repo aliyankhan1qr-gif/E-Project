@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PATRONA Puppies | Global Animal Database</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+ 
+<body>
+
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">🐾 PATRONA</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#explore">Explore Breeds</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#gallery">Gallery</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#nutrition-showcase">Nutration</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contactus">Contact Us</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="hero-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-7 hero-content">
+                    <h1>Discover, Learn, and Care for Animals</h1>
+                    <p>Welcome to the world's most comprehensive animal database. Whether you are looking for a loyal German Shepherd from Germany or a vocal Siamese cat from Thailand, we have expert guides for every breed imaginable.</p>
+                    <div class="d-flex gap-3">
+                        <a href="#explore" class="btn-explore">Browse 35+ Breeds <i class="fas fa-paw ms-2"></i></a>
+                        <a href="#contact" class="btn-contact">Get Expert Advice</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="info-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 info-item">
+                    <div class="icon-circle"><i class="fas fa-search"></i></div>
+                    <h4 class="info-title">Advanced Search</h4>
+                    <p class="info-text">Filter animals by category, country, or specific breed name instantly.</p>
+                </div>
+                <div class="col-md-4 info-item">
+                    <div class="icon-circle"><i class="fas fa-heartbeat"></i></div>
+                    <h4 class="info-title">Health Checkups</h4>
+                    <p class="info-text">Detailed medical and nutritional guides for over 50 unique animal types.</p>
+                </div>
+                <div class="col-md-4 info-item">
+                    <div class="icon-circle"><i class="fas fa-shield-alt"></i></div>
+                    <h4 class="info-title">Certified Data</h4>
+                    <p class="info-text">Our information is verified by veterinary experts from around the globe.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="explore" class="popular-section">
+        <div class="container">
+            <h2 class="section-title">The World Animal Directory</h2>
+            
+            <div class="filter-container">
+                <div class="row g-3">
+                    <div class="col-md-3">
+                        <label class="fw-bold mb-2">Category</label>
+                        <select id="catFilter" class="form-select py-3" onchange="applyFilters()">
+                            <option value="all">All Categories</option>
+                            <option value="dog">Dogs 🐶</option>
+                            <option value="cat">Cats 🐱</option>
+                            <option value="rabbit">Rabbits 🐰</option>
+                           
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="fw-bold mb-2">Country</label>
+                        <select id="countryFilter" class="form-select py-3" onchange="applyFilters()">
+                            <option value="all">Everywhere</option>
+                            <option value="USA">USA</option>
+                            <option value="UK">UK</option>
+                            <option value="Japan">Japan</option>
+                            <option value="Germany">Germany</option>
+                            <option value="India">India</option>
+                            <option value="Thailand">Thailand</option>
+                            <option value="Australia">Australia</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="fw-bold mb-2">Instant Search</label>
+                        <input type="text" id="nameSearch" class="form-control py-3" placeholder="Search for breed name (e.g. Bulldog, Persian...)" onkeyup="applyFilters()">
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-4" id="animalGrid">
+                </div>
+        </div>
+    </section>
+
+    <section id="gallery" class="py-5 bg-white">
+        <div class="container text-center">
+            <h2 class="section-title">Visual Animal Library</h2>
+            <div class="mb-5">
+                <button class="filter-badge active" onclick="filterGallery('all', this)">Show All</button>
+                <button class="filter-badge" onclick="filterGallery('dog', this)">Dogs Only</button>
+                <button class="filter-badge" onclick="filterGallery('cat', this)">Cats Only</button>
+                <button class="filter-badge" onclick="filterGallery('rabbit', this)">Rabbits Only</button>
+            </div>
+            <div class="row g-3" id="galleryGrid">
+                <div class="col-md-3 col-6 gall-item dog"><img src="dogs/dogs (1).jpg" class="img-fluid rounded-4 shadow-sm"></div>
+                <div class="col-md-3 col-6 gall-item cat"><img src="cats/cat1.jpg" class="img-fluid rounded-4 shadow-sm"></div>
+                <div class="col-md-3 col-6 gall-item rabbit"><img src="rabbits/rabit1.jpg" class="img-fluid rounded-4 shadow-sm"></div>
+                <div class="col-md-3 col-6 gall-item dog"><img src="dogs/dogs (2).jpg" class="img-fluid rounded-4 shadow-sm"></div>
+                <div class="col-md-3 col-6 gall-item cat"><img src="cats/cat (2).jpg" class="img-fluid rounded-4 shadow-sm"></div>
+                <div class="col-md-3 col-6 gall-item rabbit"><img src="rabbits/rabbits (2).jpg" class="img-fluid rounded-4 shadow-sm"></div>
+                <div class="col-md-3 col-6 gall-item dog"><img src="dogs/dogs (4).jpg" class="img-fluid rounded-4 shadow-sm"></div>
+                <div class="col-md-3 col-6 gall-item rabbit"><img src="rabbits/rabbits (6).jpg" class="img-fluid rounded-4 shadow-sm"></div>
+            </div>
+        </div>
+    </section>
+   <section id="nutrition-showcase" class="py-5" style="background: #fdfdfd;">
+    <div class="container">
+        
+        <div class="text-center mb-5">
+            <h2 class="display-5 fw-bold" style="color: #2d4a22;">Tailored Nutrition Guides</h2>
+            <div style="width: 80px; height: 4px; background: #6da34d; margin: 15px auto;"></div>
+            <p class="text-muted fs-5">A balanced diet is the foundation of a long, happy life for your pets.</p>
+        </div>
+
+        <div class="row g-4 justify-content-center">
+            
+            <div class="col-lg-4 col-md-6">
+                <div class="card h-100 border-0 shadow-lg nutrition-card">
+                    <div class="card-header-img overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee?auto=format&fit=crop&q=80&w=500" class="card-img-top" alt="Dog Food">
+                    </div>
+                    <div class="card-body p-4">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="icon-circle bg-success-light me-2 text-success">🦴</div>
+                            <h4 class="m-0 fw-bold">Canine Balance</h4>
+                        </div>
+                        <p class="card-text text-muted mb-4">
+                            Dogs require a complex mix of **High-quality Proteins** (30%), **Healthy Fats** (15%), and easily digestible carbohydrates. 
+                        </p>
+                        <ul class="list-unstyled mb-4">
+                            <li class="mb-2">✅ <strong>Meat First:</strong> Lean beef, chicken, or lamb.</li>
+                            <li class="mb-2">✅ <strong>Complex Carbs:</strong> Sweet potatoes and brown rice.</li>
+                            <li class="mb-2">✅ <strong>Avoid:</strong> Grapes, chocolate, and garlic.</li>
+                        </ul>
+                        <button class="btn btn-outline-success w-100 rounded-pill">View Diet Plan</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="card h-100 border-0 shadow-lg nutrition-card">
+                    <div class="card-header-img overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&q=80&w=500" class="card-img-top" alt="Cat Food">
+                    </div>
+                    <div class="card-body p-4">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="icon-circle bg-primary-light me-2 text-primary">🐟</div>
+                            <h4 class="m-0 fw-bold">Feline Obligate</h4>
+                        </div>
+                        <p class="card-text text-muted mb-4">
+                            Cats are **Obligate Carnivores**. Their bodies need meat-based nutrients like **Taurine** and **Arachidonic acid** to survive.
+                        </p>
+                        <ul class="list-unstyled mb-4">
+                            <li class="mb-2">✅ <strong>High Protein:</strong> Minimum 35% animal protein.</li>
+                            <li class="mb-2">✅ <strong>Hydration:</strong> Wet food to support kidney health.</li>
+                            <li class="mb-2">✅ <strong>Essential:</strong> Must contain Vitamin A & Taurine.</li>
+                        </ul>
+                        <button class="btn btn-outline-primary w-100 rounded-pill">View Diet Plan</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="card h-100 border-0 shadow-lg nutrition-card">
+                    <div class="card-header-img overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308?auto=format&fit=crop&q=80&w=500" class="card-img-top" alt="Rabbit Food">
+                    </div>
+                    <div class="card-body p-4">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="icon-circle bg-warning-light me-2 text-warning">🥕</div>
+                            <h4 class="m-0 fw-bold">Leporine Fiber</h4>
+                        </div>
+                        <p class="card-text text-muted mb-4">
+                            A rabbit's digestive system relies on **Continuous Fiber**. 80% of their intake should be pure **Timothy Hay**.
+                        </p>
+                        <ul class="list-unstyled mb-4">
+                            <li class="mb-2">✅ <strong>Fiber:</strong> Unlimited access to fresh Hay.</li>
+                            <li class="mb-2">✅ <strong>Greens:</strong> Romaine, cilantro, and parsley.</li>
+                            <li class="mb-2">✅ <strong>Limit:</strong> High-sugar fruits and carrots.</li>
+                        </ul>
+                        <button class="btn btn-outline-warning w-100 rounded-pill text-dark">View Diet Plan</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+
+
+</section>
+    
+<div class="container py-5" id="contactus">
+  <div class="row g-4">
+
+    <!-- LEFT FORM -->
+   <div class="col-md-6">
+  <div class="card-custom">
+
+    <h5 class="mb-4 text-success">Send us a Message</h5>
+
+    <form id="messageForm" onsubmit="sendMessage(event)">
+
+      <div class="mb-3 input-group">
+        <i class="fa fa-user input-icon"></i>
+
+        <input 
+          type="text" 
+          id="name"
+          class="form-control" 
+          placeholder="Your Name"
+        >
+      </div>
+
+      <div class="mb-3 input-group">
+        <i class="fa fa-envelope input-icon"></i>
+
+        <input 
+          type="email" 
+          id="email"
+          class="form-control" 
+          placeholder="Email Address"
+        >
+      </div>
+
+      <div class="mb-3 input-group">
+        <i class="fa fa-message input-icon" style="top:20px;"></i>
+
+        <textarea 
+          id="message"
+          class="form-control" 
+          rows="4" 
+          placeholder="Your Message"
+        ></textarea>
+      </div>
+
+      <button type="submit" class="btn btn-green w-100">
+        <i class="fa fa-paper-plane"></i> Send Message
+      </button>
+
+    </form>
+
+  </div>
+</div>
+
+
+    
+
+    <div class="col-md-6">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d7233.055427672896!2d67.05532328600327!3d24.982178386479898!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3eb340e492e53bf9%3A0xe6e37a2048b34d88!2sSector%2011-A%20Sector%2011%20A%20North%20Karachi%2C%20Karachi%2C%20Pakistan!5e0!3m2!1sen!2s!4v1778011476988!5m2!1sen!2s" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+
+    </div>
+    </div>
+</div>
+
+
+
+    
+
+    <footer>
+        <div class="container text-center">
+            <h4 class="fw-bold">🐾 PATRONA GLOBAL</h4>
+            <p class="opacity-50">Providing world-class information for the betterment of animal welfare.</p>
+            <div class="py-4">
+                <a href="#" class="mx-3"><i class="fab fa-facebook fa-2x"></i></a>
+                <a href="#" class="mx-3"><i class="fab fa-instagram fa-2x"></i></a>
+                <a href="#" class="mx-3"><i class="fab fa-twitter fa-2x"></i></a>
+                <a href="#" class="mx-3"><i class="fab fa-youtube fa-2x"></i></a>
+            </div>
+            <hr class="opacity-25 my-4">
+            <p class="small opacity-50">© 2026 PATRONA Puppies. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        const animals = [
+            // DOGS (10 Breeds)
+            { type: 'dog', country: 'USA', name: 'Golden Retriever', desc: 'Patient, kind, and energetic.', tags: ['Friendly', 'Long Hair'], img: 'dogs/dogs (1).jpg' },
+            { type: 'dog', country: 'Germany', name: 'German Shepherd', desc: 'Loyal guardian and working dog.', tags: ['Protective', 'Smart'], img: 'dogs/dogs (2).jpg' },
+            { type: 'dog', country: 'Japan', name: 'Akita Inu', desc: 'Powerful, dignified and courageous.', tags: ['Loyal', 'Japanese'],img: 'dogs/dogs (3).jpg'  },
+            { type: 'dog', country: 'UK', name: 'English Bulldog', desc: 'Calm, courageous and friendly.', tags: ['Small', 'Lazy'], img: 'dogs/dogs (4).jpg'  },
+            { type: 'dog', country: 'India', name: 'Rajapalayam', desc: 'Majestic sight hound from South India.', tags: ['Hunter', 'Rare'], img: 'dogs/dogs (5).jpg'  },
+            { type: 'dog', country: 'Germany', name: 'Doberman', desc: 'Elegant and powerful alert guard dog.', tags: ['Fast', 'Loyal'], img: 'dogs/dogs (6).jpg'  },
+            
+
+
+            // CATS (10 Breeds)
+            { type: 'cat', country: 'Thailand', name: 'Siamese', desc: 'Talkative aristocrat of cats.', tags: ['Vocal', 'Sleek'], img: 'cats/cat1.jpg' },
+            { type: 'cat', country: 'USA', name: 'Maine Coon', desc: 'One of the largest domestic cat breeds.', tags: ['Giant', 'Long Hair'],img: 'cats/cat (2).jpg'   },
+            { type: 'cat', country: 'Japan', name: 'Japanese Bobtail', desc: 'Friendly cat with a pom-pom tail.', tags: ['Active', 'Short Tail'], img: 'cats/cat (3).jpg' },
+            { type: 'cat', country: 'UK', name: 'British Shorthair', desc: 'Quiet and very easygoing.', tags: ['Plush', 'Calm'], img: 'cats/cat (4).jpg' },
+            { type: 'cat', country: 'Germany', name: 'German Rex', desc: 'Friendly cat with a unique curly coat.', tags: ['Curly', 'Friendly'], img: 'cats/cat (5).jpg' },
+            { type: 'cat', country: 'India', name: 'Indian Billi', desc: 'Resilient and agile native cat.', tags: ['Active', 'Hardy'], img: 'cats/cat (6).jpg' },
+            { type: 'cat', country: 'USA', name: 'Ragdoll', desc: 'Large, blue-eyed and very docile.', tags: ['Lazy', 'Blue Eyes'], img: 'cats/cat (7).jpg'  },
+            { type: 'cat', country: 'Japan', name: 'Hokkaido Cat', desc: 'Unique and strong hunting feline.', tags: ['Rare', 'Smart'], img: 'cats/cat (8).jpg' },
+            { type: 'cat', country: 'UK', name: 'Scottish Fold', desc: 'Famous for its cute folded ears.', tags: ['Fold Ears', 'Cute'], img: 'cats/cat (9).jpg'  },
+           
+
+            // RABBITS (8 Breeds)
+            { type: 'rabbit', country: 'Thailand', name: 'Bisaca', desc: 'Social and very affectionate.', tags: ['Affectionate', 'Social'], img: 'rabbits/rabbits (8).jpg'  },
+            { type: 'rabbit', country: 'UK', name: 'English Lop', desc: 'The ear-length record holders.', tags: ['Lop Ears', 'Quiet'], img: 'rabbits/rabit1.jpg' },
+            { type: 'rabbit', country: 'Germany', name: 'German Giant', desc: 'Massive gentle giants of rabbits.', tags: ['Giant', 'White'], img: 'rabbits/rabbits (1).jpg' },
+            { type: 'rabbit', country: 'USA', name: 'Holland Lop', desc: 'Most popular pet rabbit breed.', tags: ['Small', 'Playful'], img: 'rabbits/rabbits (3).jpg' },
+            { type: 'rabbit', country: 'Japan', name: 'Japanese White', desc: 'Very rare and highly energetic.', tags: ['White', 'Rare'], img: 'rabbits/rabbits (4).jpg' },
+            { type: 'rabbit', country: 'India', name: 'Indian Rabbit', desc: 'Agile and resilient native species.', tags: ['Hardy', 'Active'], img: 'rabbits/rabbits (5).jpg' },
+            { type: 'rabbit', country: 'UK', name: 'Rex Rabbit', desc: 'Velvet-like fur and very smart.', tags: ['Soft Fur', 'Smart'], img: 'rabbits/rabbits (6).jpg'},
+            { type: 'rabbit', country: 'Australia', name: 'Mini Cashmere', desc: 'Small size with beautiful fur.', tags: ['Tiny', 'Fur'], img: 'rabbits/rabbits (2).jpg'},
+            { type: 'rabbit', country: 'Germany', name: 'Angora', desc: 'Famous for its long woolly fur.', tags: ['Wool', 'Soft'], img: 'rabbits/rabbits (7).jpg' },
+
+            // OTHER CATEGORIES (8 Breeds)
+    ];
+
+        function applyFilters() {
+            const cat = document.getElementById('catFilter').value;
+            const country = document.getElementById('countryFilter').value;
+            const search = document.getElementById('nameSearch').value.toLowerCase();
+            const grid = document.getElementById('animalGrid');
+
+            let filtered = animals.filter(item => {
+                const matchCat = cat === 'all' || item.type === cat;
+                const matchCountry = country === 'all' || item.country === country;
+                const matchSearch = item.name.toLowerCase().includes(search);
+                return matchCat && matchCountry && matchSearch;
+            });
+
+            grid.innerHTML = filtered.map(item => `
+                <div class="col-md-4">
+                    <div class="pop-card">
+                        <div class="image-container">
+                            <span class="tag-month">${item.type.toUpperCase()}</span>
+                            <div class="wishlist-icon"><i class="far fa-heart"></i></div>
+                            <img src="${item.img}" alt="${item.name}">
+                        </div>
+                        <div class="pop-body">
+                            <h5 class="pop-title">${item.name}</h5>
+                            <p class="pop-location"><i class="fas fa-map-marker-alt me-1"></i> ${item.country}</p>
+                            <p class="pop-desc">${item.desc}</p>
+                            <div class="mt-3">
+                                ${item.tags.map(t => `<span class="pop-badge">${t}</span>`).join('')}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            if(filtered.length === 0) grid.innerHTML = `<h3 class="text-center py-5">No animals found matching your search!</h3>`;
+        }
+
+        function filterGallery(type, btn) {
+            document.querySelectorAll('.filter-badge').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            const items = document.querySelectorAll('.gall-item');
+            items.forEach(item => {
+                item.style.display = (type === 'all' || item.classList.contains(type)) ? 'block' : 'none';
+            });
+        }
+
+        window.onload = applyFilters;
+
+
+        function sendMessage(event) {
+
+    let name = document.getElementById("name").value.trim();
+    let email = document.getElementById("email").value.trim();
+    let message = document.getElementById("message").value.trim();
+
+    // Empty field validation
+    if (name == "" || email == "" || message == "") {
+        alert("All fields are required");
+        event.preventDefault();
+    }
+
+    // Name validation
+    else if (name.length < 3) {
+        alert("Name must be at least 3 characters");
+        event.preventDefault();
+    }
+
+    // Email validation
+    else if (!email.includes("@") || !email.includes(".")) {
+        alert("Please enter a valid email address");
+        event.preventDefault();
+    }
+
+    // Message validation
+    else if (message.length < 10) {
+        alert("Message must be at least 10 characters");
+        event.preventDefault();
+    }
+
+    else {
+        alert("Message Sent Successfully");
+    }
+}
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
